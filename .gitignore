@@ -1,0 +1,26 @@
+# ==========================================================
+#  Fichiers internes / de développement
+#  -> NE seront PAS publiés sur GitHub (restent sur ton PC)
+# ==========================================================
+
+# Config de l'éditeur / outils IA (Claude, preview…)
+.claude/
+
+# Scripts & docs internes (pas nécessaires au site en ligne)
+optimize-images.py
+GUIDE.md
+
+# Caches Python
+*.py[cod]
+__pycache__/
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==========================================================
+#  ⚠️ NE PAS ignorer (indispensables au site) :
+#     index.html, contact.html, flyers-data.js, .nojekyll,
+#     et TOUT le dossier "VISUAL PRO/" (images + opt/.webp)
+# ==========================================================

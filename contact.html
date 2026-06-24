@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Contact · FlyerFx©</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c5cff'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='18' font-weight='bold' fill='white' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E" />
+<meta name="description" content="Un projet de design graphique ? Parlons-en — flyers, affiches, visuels & écrans, tous secteurs." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+
+/* ============================================================
+   MÊME DESIGN SYSTEM QUE index.html — « Néon chaud sur charbon »
+   ============================================================ */
+:root{
+  --bg:#0d0b0a; --surface:#1a1513; --surface-2:#221b17; --input:#241c18;
+  --border:rgba(255,238,228,.09); --border-2:rgba(255,238,228,.17);
+  --text:#f7f0ea; --text-dim:#b7a99f; --text-faint:#7a6e64;
+  --pink:#ff2e7e; --pink-soft:#ff5c9c; --lime:#c8f135; --success:#34d399;
+  --glow-pink:rgba(255,46,126,.50); --glow-lime:rgba(200,241,53,.40);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --font-display:'Bricolage Grotesque',system-ui,sans-serif;
+  --font-body:'Hanken Grotesk',system-ui,sans-serif;
+  --tap:48px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;line-height:1.6;min-height:100svh}
+::selection{background:var(--pink);color:#fff}
+img{display:block}
+a{color:inherit}
+.grad{background:linear-gradient(100deg,var(--pink) 8%,var(--lime) 96%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Décor partagé */
+.bg-decor{position:fixed;inset:0;z-index:-3;overflow:hidden;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(120px);opacity:.3;animation:float 26s var(--ease) infinite alternate}
+.orb.a{width:46vw;height:46vw;background:var(--pink);top:-12vw;left:-8vw}
+.orb.b{width:40vw;height:40vw;background:var(--lime);bottom:-14vw;right:-6vw;opacity:.2;animation-delay:-9s}
+@keyframes float{to{transform:translate3d(4vw,3vw,0) scale(1.12)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* Nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:16px clamp(16px,5vw,64px)}
+.nav .brand{font-family:var(--font-display);font-weight:800;font-size:1.12rem;letter-spacing:-.02em;display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--pink);box-shadow:0 0 12px var(--glow-pink)}
+.nav-cta{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:100px;border:2px solid var(--border-2);
+  color:var(--text);text-decoration:none;font-size:.86rem;font-weight:600;background:transparent;
+  transition:background .35s,border-color .35s,transform .3s var(--ease),color .35s}
+.nav-cta:hover{background:var(--pink);border-color:var(--pink);color:#fff;transform:translateY(-1px)}
+
+/* ============================================================
+   HERO CONTACT
+   ============================================================ */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:110px clamp(18px,5vw,40px) 70px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none;perspective:1300px;opacity:.4;filter:blur(9px) saturate(.95)}
+.hero-bg .tilt{position:absolute;inset:0;transform:rotateX(14deg);transform-origin:center 60%}
+.fring{position:absolute;top:50%;left:50%;width:0;height:0;transform-style:preserve-3d;animation:orbit linear infinite}
+.fitem{position:absolute;top:50%;left:50%;border-radius:12px;overflow:hidden;box-shadow:0 20px 50px -20px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.08);background:var(--surface-2)}
+.fitem img{width:100%;height:100%;object-fit:cover}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.hero-fade{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(closest-side at 50% 50%,rgba(13,11,10,.94) 0%,rgba(13,11,10,.74) 44%,rgba(13,11,10,.2) 80%,transparent 100%),
+    linear-gradient(to bottom,rgba(13,11,10,.6) 0%,transparent 24%,transparent 70%,var(--bg) 100%)}
+
+.hero-content{position:relative;z-index:2;width:100%;max-width:540px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.hero-content>*{opacity:0;transform:translateY(22px);animation:rise .8s var(--ease) forwards}
+.hero-content>*:nth-child(1){animation-delay:.05s}.hero-content>*:nth-child(2){animation-delay:.14s}
+.hero-content>*:nth-child(3){animation-delay:.22s}.hero-content>*:nth-child(4){animation-delay:.3s}
+.hero-content>*:nth-child(5){animation-delay:.4s}.hero-content>*:nth-child(6){animation-delay:.5s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border:1px solid var(--border-2);border-radius:100px;
+  background:rgba(13,11,10,.55);backdrop-filter:blur(8px);font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--text)}
+.eyebrow .pulse{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 var(--lime);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(200,241,53,.5)}70%{box-shadow:0 0 0 9px rgba(200,241,53,0)}100%{box-shadow:0 0 0 0 rgba(200,241,53,0)}}
+
+.hero h1{font-family:var(--font-display);font-weight:800;letter-spacing:-.035em;line-height:1;font-size:clamp(2.4rem,8.4vw,4.8rem)}
+.anim-text{display:block}
+.anim-text .at-word{display:inline-block;white-space:nowrap}
+.anim-text .at-l{display:inline-block;opacity:0;transform:translateY(22px) rotate(4deg);transition:opacity .4s var(--ease),transform .5s var(--ease)}
+.anim-text.in .at-l{opacity:1;transform:none}
+.anim-text .at-underline{display:block;height:4px;width:0;margin:16px auto 0;border-radius:4px;
+  background:linear-gradient(90deg,var(--pink),var(--lime));transition:width .8s var(--ease) .35s}
+.anim-text.in .at-underline{width:clamp(90px,20vw,150px)}
+.hero .lead{color:var(--text-dim);font-size:clamp(1.02rem,2.5vw,1.18rem);max-width:50ch}
+
+.chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:100px;border:1px solid var(--border);background:rgba(255,255,255,.03);font-size:.8rem;font-weight:500;color:var(--text-dim)}
+.chip svg{width:14px;height:14px;color:var(--lime)}
+
+/* ============================================================
+   PANNEAU FORMULAIRE
+   ============================================================ */
+.form-panel{position:relative;width:100%;max-width:500px;margin-top:8px;padding:24px clamp(18px,4vw,28px) 26px;border-radius:22px;text-align:left;perspective:1400px;
+  background:linear-gradient(180deg,rgba(34,27,23,.94),rgba(18,14,12,.97));
+  border:1px solid var(--border-2);backdrop-filter:blur(14px);
+  box-shadow:0 44px 100px -34px rgba(0,0,0,.92),0 0 44px -28px var(--glow-pink)}
+.form-panel::before{content:"";position:absolute;inset:-1px;border-radius:inherit;z-index:-1;
+  background:linear-gradient(135deg,var(--pink),var(--lime));opacity:.3;filter:blur(16px)}
+
+.panel-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.panel-head .pico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;flex:0 0 auto;background:var(--pink);box-shadow:0 10px 24px -12px var(--glow-pink)}
+.panel-head .pico svg{width:22px;height:22px;color:#fff}
+.panel-head b{font-family:var(--font-display);font-weight:700;font-size:1.2rem;display:block;letter-spacing:-.01em}
+.panel-head span{color:var(--text-dim);font-size:.86rem}
+
+.contact-form{display:flex;flex-direction:column;gap:12px;width:100%;transition:opacity .5s var(--ease),transform .5s var(--ease);transform-origin:center top}
+.contact-form.flip-out{opacity:0;transform:rotateX(82deg);pointer-events:none}
+.field{position:relative}
+.field label{position:absolute;top:-7px;left:14px;padding:0 6px;font-size:.66rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);background:#1c1612;border-radius:4px}
+.field input,.field textarea{width:100%;background:var(--input);color:var(--text);border:none;border-radius:13px;padding:15px 16px;font-family:var(--font-body);font-size:1rem;
+  box-shadow:inset 0 0 0 1px var(--border);transition:box-shadow .25s,background .25s;resize:none;min-height:var(--tap)}
+.field textarea{min-height:112px}
+.field input::placeholder,.field textarea::placeholder{color:var(--text-faint)}
+.field input:focus,.field textarea:focus{outline:none;background:#2a201b;box-shadow:inset 0 0 0 1px var(--pink),0 0 0 4px rgba(255,46,126,.2)}
+.row2{display:flex;gap:12px}
+.row2 .field{flex:1}
+@media(max-width:520px){.row2{flex-direction:column}}
+
+.submit{position:relative;margin-top:6px;height:58px;border:none;border-radius:14px;cursor:pointer;font-family:var(--font-body);font-weight:700;font-size:1.05rem;color:#fff;overflow:hidden;
+  background:var(--pink);box-shadow:0 16px 38px -14px var(--glow-pink);transition:transform .2s var(--ease),filter .2s,box-shadow .3s;display:flex;align-items:center;justify-content:center;gap:10px}
+.submit:hover{filter:brightness(1.06);transform:translateY(-2px);box-shadow:0 22px 50px -14px var(--glow-pink)}
+.submit:active{transform:scale(.99)}
+.submit:disabled{cursor:wait;filter:saturate(.7)}
+.submit svg{transition:transform .3s var(--ease)}
+.submit:hover svg{transform:translateX(4px)}
+.spinner{width:22px;height:22px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:orbit .8s linear infinite}
+.form-error{display:none;margin-top:12px;text-align:center;color:#fda4af;font-size:.85rem;
+  background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.35);border-radius:12px;padding:10px 12px}
+.form-error.show{display:block}
+.reassure{text-align:center;color:var(--text-faint);font-size:.78rem;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:7px}
+.reassure svg{width:13px;height:13px}
+
+.success-card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border-radius:22px;
+  background:linear-gradient(160deg,rgba(52,211,153,.12),rgba(18,14,12,.97));border:1px solid rgba(52,211,153,.4);text-align:center;padding:24px;
+  opacity:0;transform:rotateX(-82deg);transform-origin:center bottom;pointer-events:none;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.success-card.show{opacity:1;transform:rotateX(0);pointer-events:auto;box-shadow:0 0 44px -18px rgba(52,211,153,.5)}
+.success-card .badge{width:62px;height:62px;border-radius:50%;background:var(--success);display:grid;place-items:center;position:relative}
+.success-card .badge svg{width:30px;height:30px;color:#07241b}
+.success-card .badge .chk{stroke-dasharray:26;stroke-dashoffset:26}
+.success-card.show .badge .chk{animation:draw .45s ease-out .25s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.success-card h3{font-family:var(--font-display);font-weight:700;font-size:1.5rem;color:#fff;letter-spacing:-.01em}
+.success-card p{color:var(--text-dim);font-size:.92rem}
+.ring{position:absolute;top:50%;left:50%;width:62px;height:62px;border-radius:50%;border:2px solid var(--success);transform:translate(-50%,-50%);opacity:0}
+.success-card.show .ring{animation:ring .9s ease-out forwards}
+.success-card.show .ring.r2{animation-delay:.15s}.success-card.show .ring.r3{animation-delay:.3s}
+@keyframes ring{0%{transform:translate(-50%,-50%) scale(.8);opacity:.7}100%{transform:translate(-50%,-50%) scale(2.4);opacity:0}}
+.reset-btn{margin-top:6px;background:none;border:2px solid var(--border-2);color:var(--text);padding:11px 18px;border-radius:100px;cursor:pointer;font-family:var(--font-body);font-weight:600;font-size:.85rem;min-height:44px;transition:background .3s,border-color .3s}
+.reset-btn:hover{background:rgba(200,241,53,.08);border-color:var(--lime)}
+.confetti{position:absolute;top:50%;left:50%;width:680px;height:680px;max-width:170vw;transform:translate(-50%,-50%);pointer-events:none;z-index:50}
+
+/* Contacts directs */
+.direct{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
+.direct a{display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border-radius:100px;text-decoration:none;border:1px solid var(--border);
+  background:rgba(255,255,255,.03);color:var(--text-dim);font-size:.86rem;font-weight:500;min-height:44px;transition:border-color .3s,color .3s,background .3s,transform .3s var(--ease)}
+.direct a:hover{color:var(--text);border-color:var(--lime);background:rgba(200,241,53,.06);transform:translateY(-2px)}
+.direct a svg{width:16px;height:16px}
+
+footer{position:relative;z-index:2;text-align:center;padding:34px 20px;color:var(--text-faint);font-size:.82rem}
+
+@media(max-width:560px){
+  :root{--tap:50px}
+  .nav{padding:13px 16px}
+  .nav .brand{font-size:1rem}
+  .nav-cta{padding:11px 15px;font-size:.82rem}
+  .hero{padding:96px 16px 60px}
+  .hero h1{font-size:clamp(2.1rem,9.5vw,2.9rem)}
+  .form-panel{padding:22px 18px 24px}
+  .orb{filter:blur(80px)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.05ms!important}
+  .hero-content>*,.anim-text .at-l{opacity:1;transform:none}
+  .anim-text .at-underline{width:clamp(90px,20vw,150px)}
+}
+
+
+/* Navbar */
+.nav-links{display:flex;gap:2px;align-items:center}
+.nav-links a{padding:9px 14px;border-radius:100px;font-size:.9rem;font-weight:600;color:var(--text-dim);transition:color .25s,background .25s;text-decoration:none}
+.nav-links a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-burger{display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:44px;height:44px;padding:0;cursor:pointer;background:transparent;border:1px solid var(--border-2);border-radius:12px;transition:border-color .3s}
+.nav-burger span{display:block;width:18px;height:2px;background:var(--text);border-radius:2px;transition:transform .3s var(--ease),opacity .25s}
+.nav-burger.open{border-color:var(--lime)}
+.nav-burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-burger.open span:nth-child(2){opacity:0}
+.nav-burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:860px){
+  .nav-links{position:fixed;z-index:50;top:68px;left:12px;right:12px;flex-direction:column;align-items:stretch;gap:3px;padding:10px;
+    background:rgba(13,11,10,.97);backdrop-filter:blur(16px);border:1px solid var(--border-2);border-radius:18px;
+    box-shadow:0 30px 60px -24px rgba(0,0,0,.7);transform:translateY(-12px);opacity:0;pointer-events:none;
+    transition:opacity .3s,transform .3s var(--ease)}
+  .nav-links.open{opacity:1;transform:none;pointer-events:auto}
+  .nav-links a{padding:14px 16px;font-size:1rem}
+  .nav-burger{display:flex}
+}
+
+</style>
+</head>
+<body>
+
+<div class="bg-decor"><span class="orb a"></span><span class="orb b"></span></div>
+<div class="grain"></div>
+
+<nav class="nav">
+  <a class="brand" href="index.html" data-cursor><span class="dot"></span>FlyerFx</a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html#services" data-cursor>Services</a>
+    <a href="index.html#galerie" data-cursor>Galerie</a>
+    <a href="index.html#formules" data-cursor>Formules</a>
+    <a href="index.html#faq" data-cursor>FAQ</a>
+  </div>
+  <div class="nav-right">
+    <a class="nav-cta" href="index.html" data-cursor data-label="Retour">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      Accueil</a>
+    <button class="nav-burger" id="navBurger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"><div class="tilt" id="rings"></div></div>
+  <div class="hero-fade"></div>
+
+  <div class="hero-content">
+    <span class="eyebrow"><span class="pulse"></span>Disponible — nouveaux projets</span>
+
+    <h1 class="anim-text">Donnons vie à votre projet</h1>
+
+    <p class="lead">Événementiel, mode, musique, sport, restauration, entreprise… Décrivez votre idée —
+       je reviens vers vous sous 24–48&nbsp;h.</p>
+
+    <div class="chips">
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Réponse sous 24–48 h</span>
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Devis gratuit</span>
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Sans engagement</span>
+    </div>
+
+    <div class="form-panel">
+      <canvas class="confetti" id="confetti"></canvas>
+      <div class="panel-head">
+        <span class="pico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H7l-3 3z"/></svg></span>
+        <div><b>Écrivez-moi</b><span>Quelques infos et on démarre.</span></div>
+      </div>
+
+      <form class="contact-form" id="form" action="https://formspree.io/f/xgobdebw" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="Nouveau message — FlyerFx">
+        <div class="row2">
+          <div class="field"><label>Nom</label><input type="text" id="name" name="name" placeholder="Votre nom" required autocomplete="name"></div>
+          <div class="field"><label>Email</label><input type="email" id="email" name="email" placeholder="nom@email.com" required autocomplete="email" inputmode="email"></div>
+        </div>
+        <div class="field"><label>Projet</label><textarea id="message" name="message" placeholder="Décrivez votre projet (type de visuel, secteur, échéance…)" required></textarea></div>
+        <button type="submit" class="submit" id="submit" data-cursor data-label="Envoyer">
+          <span id="submitLabel">Envoyer ma demande</span>
+          <svg id="submitArrow" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <p class="form-error" id="formError" role="alert" aria-live="polite"></p>
+        <p class="reassure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Vos informations restent confidentielles.</p>
+      </form>
+
+      <div class="success-card" id="success" aria-hidden="true">
+        <div class="badge">
+          <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="chk" d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h3>Message envoyé !</h3>
+        <p>Merci — je reviens vers vous très vite.</p>
+        <button class="reset-btn" id="reset" data-cursor>Envoyer un autre message</button>
+      </div>
+    </div>
+
+    <div class="direct">
+      <a href="mailto:Flyerfx2k25@proton.com" data-cursor>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+        Flyerfx2k25@proton.com</a>
+    </div>
+  </div>
+</section>
+
+<footer>&copy; <span id="year"></span> · <span class="grad">FlyerFx©</span> — Showroom &amp; contact</footer>
+
+<!-- Même configuration que index.html : on ne touche qu'à flyers-data.js -->
+<script src="flyers-data.js"></script>
+<script>
+/* ============================================================
+   FOND ANIMÉ — flyers en orbite (affichage:["fond"] dans flyers-data.js)
+   ============================================================ */
+const CFG=window.SHOWROOM||{reglages:{},flyers:[]};
+const encPath=s=>String(s).split('/').map(encodeURIComponent).join('/');
+const DIR=encPath((CFG.reglages&&CFG.reglages.dossierImages)||'VISUAL PRO')+'/';
+let _fond=(CFG.flyers||[]).filter(f=>Array.isArray(f.affichage)&&f.affichage.includes('fond'));
+if(!_fond.length) _fond=(CFG.flyers||[]);
+const FLYER_IMGS=_fond.map(f=>encodeURIComponent(f.fichier||''));
+(function flyerRings(){
+  const host=document.getElementById('rings'); if(!host||!FLYER_IMGS.length) return;
+  const mobile=matchMedia('(max-width:640px)').matches;
+  const rings=mobile
+    ? [{radius:290,count:7,dur:95,dir:1,w:108},{radius:160,count:5,dur:74,dir:-1,w:94}]
+    : [{radius:560,count:12,dur:95,dir:1,w:150},{radius:380,count:9,dur:72,dir:-1,w:140},{radius:205,count:6,dur:110,dir:1,w:118}];
+  let k=0;
+  rings.forEach(ring=>{
+    const el=document.createElement('div'); el.className='fring';
+    el.style.animationDuration=ring.dur+'s'; el.style.animationDirection=ring.dir>0?'normal':'reverse';
+    for(let i=0;i<ring.count;i++){
+      const src=FLYER_IMGS[k++%FLYER_IMGS.length], a=(360/ring.count)*i;
+      const it=document.createElement('div'); it.className='fitem';
+      it.style.width=ring.w+'px'; it.style.height=(ring.w*1.4)+'px';
+      it.style.transform=`translate(-50%,-50%) rotate(${a}deg) translate(${ring.radius}px) rotate(${-a}deg)`;
+      // WebP léger (opt/thumb) + repli sur l'image d'origine via le handler délégué ci-dessous
+      it.innerHTML=`<img src="${DIR}opt/thumb/${src}.webp" data-orig="${DIR}${src}" alt="" decoding="async">`;
+      el.appendChild(it);
+    }
+    host.appendChild(el);
+  });
+})();
+/* Repli délégué : .webp manquant -> image d'origine -> dégradé décoratif */
+document.addEventListener('error',function(e){
+  const t=e.target; if(!(t instanceof HTMLImageElement)) return;
+  const orig=t.getAttribute('data-orig'); if(orig===null) return;
+  if(t.dataset.fb==='1'){ t.dataset.fb='2';
+    if(t.parentElement) t.parentElement.style.background='linear-gradient(135deg,rgba(255,46,126,.4),rgba(200,241,53,.3))';
+    t.remove();
+  }else{ t.dataset.fb='1'; t.src=orig; }
+},true);
+
+/* AnimatedText (titre) */
+(function animText(){
+  document.querySelectorAll('.anim-text').forEach(el=>{
+    const txt=el.textContent.trim(); el.textContent='';
+    const wrap=document.createElement('span'); wrap.className='at-letters';
+    let _i=0; txt.split(/\s+/).forEach((word,wi,arr)=>{
+      const w=document.createElement('span'); w.className='at-word';
+      [...word].forEach(ch=>{const s=document.createElement('span');s.className='at-l';s.textContent=ch;s.style.transitionDelay=(_i++*0.03)+'s';w.appendChild(s);});
+      wrap.appendChild(w); if(wi<arr.length-1) wrap.appendChild(document.createTextNode(' '));
+    });
+    const u=document.createElement('span'); u.className='at-underline'; el.append(wrap,u);
+  });
+  new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target);}}),{threshold:.3})
+    .observe(document.querySelector('.anim-text'));
+})();
+
+/* ============================================================
+   FORMULAIRE — idle / loading / success (simulé) + confettis
+   ⚠️ Démo front-end. Pour recevoir réellement les messages, branchez le
+   submit sur un service (Formspree, EmailJS, backend…) au repère « TODO ».
+   ============================================================ */
+const form=document.getElementById('form'), success=document.getElementById('success'),
+      submit=document.getElementById('submit'), submitLabel=document.getElementById('submitLabel'),
+      submitArrow=document.getElementById('submitArrow'), resetBtn=document.getElementById('reset'),
+      formError=document.getElementById('formError');
+let status='idle';
+function showError(msg){ formError.textContent=msg; formError.classList.add('show'); }
+function hideError(){ formError.classList.remove('show'); }
+function setLoading(on){
+  submit.disabled=on; submitArrow.style.display=on?'none':'';
+  submitLabel.innerHTML = on ? '<span class="spinner"></span>' : 'Envoyer ma demande';
+}
+form.addEventListener('submit',async e=>{
+  e.preventDefault(); if(status==='loading')return;
+  hideError();
+  const name=document.getElementById('name'), email=document.getElementById('email'), msg=document.getElementById('message');
+  // Anti-envoi vide : champs requis + email valide
+  if(!name.value.trim()||!email.checkValidity()||!msg.value.trim()){
+    [name,email,msg].forEach(f=>{if(!f.value.trim()||(f===email&&!f.checkValidity())){f.style.boxShadow='inset 0 0 0 1px #ef4444,0 0 0 4px rgba(239,68,68,.18)';setTimeout(()=>f.style.boxShadow='',1300);}});
+    showError('Veuillez remplir tous les champs avec une adresse e-mail valide.');
+    return;
+  }
+  status='loading'; setLoading(true);
+  try{
+    const res=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
+    if(res.ok){
+      status='success';
+      form.classList.add('flip-out'); success.classList.add('show'); success.setAttribute('aria-hidden','false');
+      fireConfetti(); form.reset();
+    }else{
+      const data=await res.json().catch(()=>null);
+      const m=data&&data.errors&&data.errors.length ? data.errors.map(x=>x.message).join(', ') : null;
+      throw new Error(m||('Erreur '+res.status));
+    }
+  }catch(err){
+    status='idle';
+    showError("L'envoi a échoué. Vérifiez votre connexion, réessayez, ou écrivez-moi directement par e-mail.");
+  }finally{
+    if(status!=='success') setLoading(false);
+  }
+});
+resetBtn.addEventListener('click',()=>{status='idle';hideError();setLoading(false);success.classList.remove('show');success.setAttribute('aria-hidden','true');form.classList.remove('flip-out');});
+
+function fireConfetti(){
+  const canvas=document.getElementById('confetti'), ctx=canvas.getContext('2d');
+  canvas.width=canvas.offsetWidth; canvas.height=canvas.offsetHeight;
+  const colors=['#ff2e7e','#c8f135','#ff5c9c','#34d399','#ffffff'], parts=[];
+  for(let i=0;i<64;i++) parts.push({x:canvas.width/2,y:canvas.height/2,vx:(Math.random()-.5)*13,vy:(Math.random()-2)*11,life:100,color:colors[(Math.random()*colors.length)|0],size:Math.random()*4+2});
+  (function anim(){ctx.clearRect(0,0,canvas.width,canvas.height); if(!parts.length)return;
+    for(let i=0;i<parts.length;i++){const p=parts[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.5;p.life-=2;
+      ctx.globalAlpha=Math.max(0,p.life/100);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
+      if(p.life<=0){parts.splice(i,1);i--;}}
+    requestAnimationFrame(anim);})();
+}
+
+/* Navbar : menu mobile */
+(function(){const b=document.getElementById('navBurger'),l=document.getElementById('navLinks');if(!b||!l)return;
+  b.addEventListener('click',()=>{const o=l.classList.toggle('open');b.classList.toggle('open',o);b.setAttribute('aria-expanded',o);});
+  l.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{l.classList.remove('open');b.classList.remove('open');}));})();
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
